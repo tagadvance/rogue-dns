@@ -6,7 +6,7 @@ WORKDIR /app
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --no-progress --optimize-autoloader --no-scripts
 
-FROM php:8.5-cli-alpine
+FROM php:8.6-cli-alpine
 
 # pcntl is what lets the update loop stop on SIGTERM instead of being SIGKILLed after the
 # stop grace period, which could otherwise land between two record writes.
